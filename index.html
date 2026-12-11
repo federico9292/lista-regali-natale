@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista regali di Natale di Federico</title>
+<meta name="description" content="Cinque idee regalo per Federico. Spunta quella che prendi tu, così nessuno fa lo stesso regalo.">
+<style>
+  :root{
+    --bg:#141210; --panel:#1e1a17; --panel2:#26201b; --text:#f3ede4; --muted:#b8ab9a;
+    --gold:#c9a45c; --gold2:#e3c98a; --line:#3a322a; --ok:#8fb996; --radius:18px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.5}
+  .wrap{max-width:980px;margin:0 auto;padding:48px 20px 64px}
+  header{text-align:center;margin-bottom:40px}
+  .kicker{font-family:system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--gold)}
+  h1{font-size:clamp(34px,6vw,56px);font-weight:normal;margin:10px 0 8px}
+  .sub{color:var(--muted);max-width:620px;margin:0 auto;font-size:18px}
+  .rule{width:72px;height:1px;background:var(--gold);margin:26px auto 0}
+  .gift{display:grid;grid-template-columns:1fr 220px;gap:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:18px;overflow:hidden}
+  .main{padding:24px 26px}
+  .num{font-family:system-ui,sans-serif;font-size:12px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+  h2{font-size:26px;font-weight:normal;margin:6px 0 8px}
+  .desc{color:var(--muted);margin:0 0 18px;max-width:560px}
+  .buy{border-left:1px solid var(--line);background:var(--panel2);padding:24px 22px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+  .buy .label{font-family:system-ui,sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .price{font-size:30px;color:var(--gold2)}
+  .buy a{color:var(--text);text-decoration:none;border:1px solid var(--gold);border-radius:999px;padding:9px 14px;text-align:center;font-family:system-ui,sans-serif;font-size:14px}
+  .buy a:hover{background:var(--gold);color:#171310}
+  .note{font-size:13px;color:var(--muted);font-family:system-ui,sans-serif}
+  .take{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .take input{flex:1;min-width:180px;background:#171310;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:11px 16px;font-size:15px;font-family:system-ui,sans-serif}
+  .take input:focus{outline:2px solid var(--gold);outline-offset:1px}
+  .take button{background:var(--gold);color:#171310;border:0;border-radius:999px;padding:11px 18px;font-size:15px;font-family:system-ui,sans-serif;cursor:pointer}
+  .take button:hover{background:var(--gold2)}
+  .take button:disabled{opacity:.55;cursor:wait}
+  .taken{display:none;align-items:center;gap:10px;color:var(--ok);font-family:system-ui,sans-serif;font-size:15px}
+  .taken .box{display:inline-flex;width:24px;height:24px;border:1px solid var(--ok);border-radius:6px;align-items:center;justify-content:center;font-size:15px}
+  .gift.is-taken .take{display:none}
+  .gift.is-taken .taken{display:flex}
+  .gift.is-taken h2,.gift.is-taken .desc{opacity:.55}
+  #status{text-align:center;color:var(--muted);font-family:system-ui,sans-serif;font-size:14px;margin:8px 0 24px;min-height:20px}
+  footer{text-align:center;color:var(--muted);font-size:14px;margin-top:36px}
+  @media (max-width:700px){
+    .gift{grid-template-columns:1fr}
+    .buy{border-left:0;border-top:1px solid var(--line)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Natale 2026</div>
+    <h1>Lista regali di Federico</h1>
+    <p class="sub">Cinque idee, circa cinquanta euro l'una. Se ne prendi una, scrivi il tuo nome e spuntala qui: gli altri la vedranno già presa e nessuno farà lo stesso regalo.</p>
+    <div class="rule"></div>
+  </header>
+
+  <p id="status">Carico le prenotazioni...</p>
+  <main id="list"></main>
+
+  <footer>Prezzi indicativi rilevati l'11 dicembre 2026, possono cambiare. Grazie.</footer>
+</div>
+
+<script>
+const API = "https://api.restful-api.dev/objects/ff808181a2289a8e01a2661aab8b2c54";
+
+const GIFTS = [
+  {
+    id: "calici",
+    title: "Calici con stelo magnetico",
+    desc: "Trebonn SplitGlass: il tumbler in cristallo si stacca dallo stelo magnetico e diventa un normale bicchiere. Servono due pezzi, il set di tumbler e il set di steli neri.",
+    price: "54,90 €",
+    links: [
+      { label: "Tumbler, 29,90 €", url: "https://www.coltelleriacollini.it/trebonn-splitglass-tumbler-set-di-due-bicchieri-da-acqua-vino-rosso-in-cristallo-blu.html" },
+      { label: "Steli magnetici, 25,00 €", url: "https://www.coltelleriacollini.it/trebonn-splitglass-stelo-stelo-in-alluminio-con-aggancio-magnetico-nero.html" },
+      { label: "Alternativa Amazon, 36,09 €", url: "https://www.amazon.it/dp/B0CS2WT99T" }
+    ],
+    note: "Su Amazon l'originale in cristallo non c'è: l'alternativa è in acciaio, con stelo staccabile."
+  },
+  {
+    id: "faretti",
+    title: "Faretti LED ricaricabili per quadri",
+    desc: "Due faretti senza fili, ricarica USB, tre temperature di luce e telecomando, per illuminare un quadro senza cablaggi.",
+    price: "35,72 €",
+    links: [
+      { label: "Vedi su Amazon", url: "https://www.amazon.it/dp/B0F3D67296" }
+    ],
+    note: "17,86 € l'uno, ne servono due."
+  },
+  {
+    id: "scultura",
+    title: "Scultura moderna contemporanea",
+    desc: "Set di tre statue astratte con volti, resina nera e oro, da mensola o libreria.",
+    price: "25,88 €",
+    links: [
+      { label: "Vedi su Amazon", url: "https://www.amazon.it/dp/B0BJKRSL5P" }
+    ],
+    note: "Prezzo da riverificare su Amazon."
+  },
+  {
+    id: "filamento",
+    title: "Filamento per stampa 3D",
+    desc: "eSUN PLA+ da 1,75 mm, due bobine da 1 kg, bianco freddo e grigio, per le stampe di PrintedByFederico.",
+    price: "44,99 €",
+    links: [
+      { label: "Vedi su Amazon", url: "https://www.amazon.it/dp/B0B744NMKR" }
+    ],
+    note: ""
+  },
+  {
+    id: "lampada",
+    title: "Lampada smart Govee",
+    desc: "Lampada da tavolo con colori, sincronizzazione con la musica, controllo touch e app, compatibile Matter.",
+    price: "41,99 €",
+    links: [
+      { label: "Vedi su Amazon", url: "https://www.amazon.it/dp/B0D87LPS7T" }
+    ],
+    note: ""
+  }
+];
+
+const listEl = document.getElementById("list");
+const statusEl = document.getElementById("status");
+let state = {};
+
+function render() {
+  listEl.innerHTML = "";
+  GIFTS.forEach((g, i) => {
+    const takenBy = state[g.id];
+    const el = document.createElement("section");
+    el.className = "gift" + (takenBy ? " is-taken" : "");
+    el.innerHTML = `
+      <div class="main">
+        <div class="num">Regalo ${i + 1}</div>
+        <h2></h2>
+        <p class="desc"></p>
+        <div class="take">
+          <input type="text" maxlength="40" placeholder="Il tuo nome" aria-label="Il tuo nome">
+          <button type="button">Lo prendo io</button>
+        </div>
+        <div class="taken"><span class="box">✓</span><span class="who"></span></div>
+      </div>
+      <aside class="buy">
+        <div class="label">Prezzo e acquisto</div>
+        <div class="price"></div>
+        ${g.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("")}
+        ${g.note ? `<div class="note"></div>` : ""}
+      </aside>`;
+    el.querySelector("h2").textContent = g.title;
+    el.querySelector(".desc").textContent = g.desc;
+    el.querySelector(".price").textContent = g.price;
+    if (g.note) el.querySelector(".note").textContent = g.note;
+    if (takenBy) el.querySelector(".who").textContent = "Già preso da " + takenBy;
+    const input = el.querySelector("input");
+    const button = el.querySelector("button");
+    button.addEventListener("click", () => take(g, input.value.trim(), button));
+    input.addEventListener("keydown", e => { if (e.key === "Enter") button.click(); });
+    listEl.appendChild(el);
+  });
+}
+
+async function load() {
+  const r = await fetch(API, { cache: "no-store" });
+  if (!r.ok) throw new Error("load");
+  const j = await r.json();
+  state = j.data || {};
+  render();
+  statusEl.textContent = "";
+}
+
+async function take(gift, name, button) {
+  if (!name) { statusEl.textContent = "Scrivi prima il tuo nome, così gli altri sanno chi lo ha preso."; return; }
+  if (!confirm("Confermi che prendi tu questo regalo: " + gift.title + "?")) return;
+  button.disabled = true;
+  statusEl.textContent = "Salvo la prenotazione...";
+  try {
+    await load();
+    if (state[gift.id]) {
+      statusEl.textContent = "Ops, questo regalo è appena stato preso da " + state[gift.id] + ". Scegline un altro.";
+      return;
+    }
+    state[gift.id] = name;
+    const r = await fetch(API, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: "lista-regali-natale-federico", data: state })
+    });
+    if (!r.ok) throw new Error("save");
+    await load();
+    statusEl.textContent = "Fatto, grazie " + name + ". Il regalo risulta preso da te.";
+  } catch (e) {
+    statusEl.textContent = "Non sono riuscito a salvare. Riprova tra un attimo.";
+    render();
+  }
+}
+
+load().catch(() => {
+  render();
+  statusEl.textContent = "Non riesco a caricare le prenotazioni in questo momento. Ricarica la pagina tra un attimo.";
+});
+</script>
+</body>
+</html>
