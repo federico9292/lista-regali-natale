@@ -196,6 +196,7 @@ async function take(gift, name, button) {
   }
 }
 
+render();
 load().catch(() => {
   render();
   statusEl.textContent = "Non riesco a caricare le prenotazioni in questo momento. Ricarica la pagina tra un attimo.";
