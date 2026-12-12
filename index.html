@@ -60,7 +60,7 @@
   <p id="status">Carico le prenotazioni...</p>
   <main id="list"></main>
 
-  <footer>Prezzi indicativi rilevati l'11 dicembre 2026, possono cambiare. Grazie.</footer>
+  <footer>Prezzi indicativi, possono cambiare. Grazie.</footer>
 </div>
 
 <script>
@@ -68,115 +68,14 @@ const API = "https://api.restful-api.dev/objects/ff808181a2289a8e01a2661aab8b2c5
 
 const GIFTS = [
   {
-    id: "calici",
-    title: "Calici con stelo magnetico",
-    desc: "Trebonn SplitGlass: il tumbler in cristallo si stacca dallo stelo magnetico e diventa un normale bicchiere. Servono due pezzi, il set di tumbler e il set di steli neri.",
-    price: "54,90 €",
+    id: "asciugamani",
+    title: "Set completo di asciugamani",
+    desc: "Set in spugna di cotone da tre pezzi, con telo bagno, asciugamano viso e ospite.",
+    price: "Da verificare",
     links: [
-      { label: "Tumbler, 29,90 €", url: "https://www.coltelleriacollini.it/trebonn-splitglass-tumbler-set-di-due-bicchieri-da-acqua-vino-rosso-in-cristallo-blu.html" },
-      { label: "Steli magnetici, 25,00 €", url: "https://www.coltelleriacollini.it/trebonn-splitglass-stelo-stelo-in-alluminio-con-aggancio-magnetico-nero.html" }
+      { label: "Vedi su Amazon", url: "https://www.amazon.it/Asciugamani-Spugna-60x110-Ospite-100x150/dp/B0DX86CZYX" }
     ],
-    note: ""
-  },
-  {
-    id: "faretti",
-    title: "Faretti LED ricaricabili per quadri",
-    desc: "Set da due luci per quadri LED ricaricabili USB, da parete, magnetiche e senza fili, con telecomando, luce bianca e RGB.",
-    price: "21,99 €",
-    links: [
-      { label: "Vedi su Leroy Merlin", url: "https://www.leroymerlin.it/prodotti/set-da-2-luci-per-quadri-led-ricaricabili-usb-illuminazione-d-accento-rgb-bianco-lampada-da-parete-magnetica-wireless-con-telecomando-bianco-77870729.html" }
-    ],
-    note: "Prezzo del set da due, consegna a domicilio gratuita indicata da 3 giorni lavorativi."
-  },
-  {
-    id: "scultura",
-    title: "Scultura moderna contemporanea",
-    desc: "Set di tre statue astratte con volti, resina nera e oro, da mensola o libreria.",
-    price: "25,88 €",
-    links: [
-      { label: "Vedi su Amazon", url: "https://www.amazon.it/dp/B0BJKRSL5P" }
-    ],
-    note: "Prezzo da riverificare su Amazon."
-  },
-  {
-    id: "scultura-mela",
-    title: "Scultura astratta nera e oro",
-    desc: "Scultura astratta a forma di mela in ceramica, nero e oro, 16 x 15 x 14 cm, scegliere l'opzione Oro.",
-    price: "32,93 €",
-    links: [
-      { label: "Vedi su Etsy", url: "https://www.etsy.com/it/listing/4575639820/scultura-astratta-a-forma-di-mela" }
-    ],
-    note: "Spedizione 10,99 €, consegna stimata dopo Natale."
-  },
-  {
-    id: "scultura-nodo",
-    title: "Scultura astratta Nodo Infinito",
-    desc: "Scultura moderna ad anello continuo, minimalista, 13 x 17 x 8 cm, colori rosso o nero.",
-    price: "20,61 €",
-    links: [
-      { label: "Vedi su Etsy", url: "https://www.etsy.com/it/listing/4624267507/scultura-nodo-infinito-scultura-astratta" }
-    ],
-    note: "Spedizione 9,90 €, consegna stimata tra il 17 e il 28 dicembre."
-  },
-  {
-    id: "filamento",
-    title: "Filamento PETG fibra di carbonio",
-    desc: "PETG-CF TINMORRY da 1,75 mm, bobina da 1 kg, nero, caricato in fibra di carbonio, per le stampe di PrintedByFederico.",
-    price: "21,99 €",
-    links: [
-      { label: "Vedi su TINMORRY", url: "https://tinmorry.net/en-eu/products/tinmorry-petg-cf-filament-1kg-black" }
-    ],
-    note: "Spedizione calcolata al checkout."
-  },
-  {
-    id: "portacandele-marmo",
-    title: "Portacandele di marmo bianco",
-    desc: "Portacandele IOANNINA, 20 cm, in marmo bianco, pezzo singolo scultoreo ed elegante per mensola o tavola.",
-    price: "39,99 €",
-    links: [
-      { label: "Vedi su Beliani", url: "https://www.beliani.it/candelabro-marmo-bianco-ioannina.html" }
-    ],
-    note: "Prezzo barrato 69,00 €. Per candele e libri, a Roma c'è anche Il Candelibro, via delle Vigne Nuove 4, tel. 06 9432 5600."
-  },
-  {
-    id: "kit-catena-moto",
-    title: "Kit pulizia e manutenzione catena moto",
-    desc: "Kit IPONE per pulire e lubrificare la catena della moto, con spazzola inclusa.",
-    price: "34,95 €",
-    links: [
-      { label: "Vedi su Wheelup", url: "https://www.wheelup.it/kit-manutenzione-catena-road.html" }
-    ],
-    note: ""
-  },
-  {
-    id: "libro-fantascienza",
-    title: "Il ministero del tempo, Kaliane Bradley",
-    desc: "Romanzo di fantascienza recente sui viaggi nel tempo, edizione italiana Mondadori 2024. Si trova anche nelle librerie, per esempio Il Candelibro a Roma, via delle Vigne Nuove 4.",
-    price: "15,40 €",
-    links: [
-      { label: "Vedi su Feltrinelli", url: "https://www.lafeltrinelli.it/ministero-del-tempo-libro-kaliane-bradley/e/9788804780502" }
-    ],
-    note: "Prezzo di copertina 22,00 €."
-  },
-  {
-    id: "connettore-filamento",
-    title: "Connettore per filamento stampa 3D",
-    desc: "SUNLU Filament Connector, per unire gli spezzoni di filamento e ridurre gli sprechi nelle stampe 3D.",
-    price: "45,99 €",
-    links: [
-      { label: "Vedi su 3DJake", url: "https://www.3djake.it/sunlu/filament-connector?sai=21572" }
-    ],
-    note: ""
-  },
-  {
-    id: "diffusore-millefiori",
-    title: "Diffusore a bastoncini Milano Nero",
-    desc: "Millefiori Milano, 250 ml, flacone nero e fragranza calda con timo e patchouli. Da cercare anche da Il Candelibro a Roma, via delle Vigne Nuove 4, tel. 06 9432 5600.",
-    price: "38,00 €",
-    links: [
-      { label: "Vedi su Millefiori Milano", url: "https://millefiorimilano.com/products/millefiori-milano-diffusore-a-bastoncini-nero" }
-    ],
-    note: "Prezzo online per la variante da 250 ml, in negozio da verificare."
+    note: "Prezzo da verificare sulla scheda Amazon."
   }
 ];
 
