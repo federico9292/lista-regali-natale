@@ -27,7 +27,7 @@
   .buy{border-left:1px solid var(--line);background:var(--panel2);padding:24px 22px;display:flex;flex-direction:column;gap:8px;justify-content:center}
   .buy .label{font-family:system-ui,sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
   .price{font-size:30px;color:var(--gold2)}
-  .buy a{color:var(--text);text-decoration:none;border:1px solid var(--gold);border-radius:999px;padding:9px 14px;text-align:center;font-family:system-ui,sans-serif;font-size:14px}
+  .buy a{position:relative;z-index:3;color:var(--text);text-decoration:none;border:1px solid var(--gold);border-radius:999px;padding:9px 14px;text-align:center;font-family:system-ui,sans-serif;font-size:14px}
   .buy a:hover{background:var(--gold);color:#171310}
   .note{font-size:13px;color:var(--muted);font-family:system-ui,sans-serif}
   .take{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -41,7 +41,7 @@
   .gift.is-taken .take{display:none}
   .gift.is-taken .taken{display:flex}
   .gift.is-taken h2,.gift.is-taken .desc{opacity:.55}
-  .gift.is-taken::after{content:"";position:absolute;inset:0;background:rgba(24,22,20,.58);z-index:1}
+  .gift.is-taken::after{content:"";position:absolute;inset:0;background:rgba(24,22,20,.58);z-index:1;pointer-events:none}
   .gift.is-taken::before{content:"PRESO";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-16deg);z-index:2;font-family:system-ui,sans-serif;font-size:clamp(28px,6vw,46px);font-weight:700;letter-spacing:.18em;color:rgba(243,237,228,.88);border:2px solid rgba(243,237,228,.55);border-radius:10px;padding:4px 18px;pointer-events:none;white-space:nowrap}
   #status{text-align:center;color:var(--muted);font-family:system-ui,sans-serif;font-size:14px;margin:8px 0 24px;min-height:20px}
   footer{text-align:center;color:var(--muted);font-size:14px;margin-top:36px}
