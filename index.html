@@ -22,10 +22,8 @@
   .gift{position:relative;display:grid;grid-template-columns:1fr 220px;gap:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:18px;overflow:hidden}
   .main{padding:24px 26px}
   .num{font-family:system-ui,sans-serif;font-size:12px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
-  h2{font-size:26px;font-weight:normal;margin:6px 0 8px}
-  .desc{color:var(--muted);margin:0 0 18px;max-width:560px}
+  h2{font-size:26px;font-weight:normal;margin:6px 0 16px}
   .buy{border-left:1px solid var(--line);background:var(--panel2);padding:24px 22px;display:flex;flex-direction:column;gap:8px;justify-content:center}
-  .buy .label{font-family:system-ui,sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
   .price{font-size:30px;color:var(--gold2)}
   .buy a{position:relative;z-index:3;color:var(--text);text-decoration:none;border:1px solid var(--gold);border-radius:999px;padding:9px 14px;text-align:center;font-family:system-ui,sans-serif;font-size:14px}
   .buy a:hover{background:var(--gold);color:#171310}
@@ -36,11 +34,8 @@
   .take button{background:var(--gold);color:#171310;border:0;border-radius:999px;padding:11px 18px;font-size:15px;font-family:system-ui,sans-serif;cursor:pointer}
   .take button:hover{background:var(--gold2)}
   .take button:disabled{opacity:.55;cursor:wait}
-  .taken{display:none;align-items:center;gap:10px;color:var(--ok);font-family:system-ui,sans-serif;font-size:15px}
-  .taken .box{display:inline-flex;width:24px;height:24px;border:1px solid var(--ok);border-radius:6px;align-items:center;justify-content:center;font-size:15px}
   .gift.is-taken .take{display:none}
-  .gift.is-taken .taken{display:flex}
-  .gift.is-taken h2,.gift.is-taken .desc{opacity:.55}
+  .gift.is-taken h2{opacity:.55}
   .gift.is-taken::after{content:"";position:absolute;inset:0;background:rgba(24,22,20,.58);z-index:1;pointer-events:none}
   .gift.is-taken::before{content:"PRESO";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-16deg);z-index:2;font-family:system-ui,sans-serif;font-size:clamp(28px,6vw,46px);font-weight:700;letter-spacing:.18em;color:rgba(243,237,228,.88);border:2px solid rgba(243,237,228,.55);border-radius:10px;padding:4px 18px;pointer-events:none;white-space:nowrap}
   #status{text-align:center;color:var(--muted);font-family:system-ui,sans-serif;font-size:14px;margin:8px 0 24px;min-height:20px}
@@ -57,7 +52,7 @@
   <header>
     <div class="kicker">Natale 2026</div>
     <h1>Lista regali di Federico</h1>
-    <p class="sub">Se ne prendi uno, spuntalo qui: gli altri lo vedranno già preso e nessuno farà lo stesso regalo.</p>
+    <p class="sub">Se ne prendi uno, spuntalo qui. Gli altri lo vedranno già preso.</p>
     <div class="rule"></div>
   </header>
 
@@ -75,7 +70,6 @@ const GIFTS = [
     id: "asciugamani",
     tag: "Il più morbido",
     title: "Set di asciugamani da bagno",
-    desc: "Set completo di asciugamani da bagno su Amazon.",
     price: "50,99 €",
     links: [
       { label: "Vedi su Amazon", url: "https://amzn.eu/d/0gxYGK0x" }
@@ -85,7 +79,6 @@ const GIFTS = [
     id: "padelle",
     tag: "Il più pratico",
     title: "Set di padelle",
-    desc: "Set di padelle su Amazon.",
     price: "48,99 €",
     links: [
       { label: "Vedi su Amazon", url: "https://amzn.eu/d/065FFyF3" }
@@ -95,7 +88,6 @@ const GIFTS = [
     id: "ups",
     tag: "Il più smart",
     title: "UPS",
-    desc: "Gruppo di continuità UPS su Amazon.",
     price: "44,26 €",
     links: [
       { label: "Vedi su Amazon", url: "https://amzn.eu/d/0gPOFsFD" }
@@ -105,7 +97,6 @@ const GIFTS = [
     id: "tenda-doccia",
     tag: "Il più trasparente",
     title: "Tenda doccia trasparente",
-    desc: "Tenda doccia trasparente su Amazon.",
     price: "15,99 €",
     links: [
       { label: "Vedi su Amazon", url: "https://amzn.eu/d/08yN82FC" }
@@ -115,7 +106,6 @@ const GIFTS = [
     id: "appendi-abiti",
     tag: "Il più ordinato",
     title: "Appendi abiti",
-    desc: "Appendi abiti su Amazon.",
     price: "15,99 €",
     links: [
       { label: "Vedi su Amazon", url: "https://amzn.eu/d/0iwhDdZJ" }
@@ -125,7 +115,6 @@ const GIFTS = [
     id: "bicchieri-magnetici",
     tag: "Il più costoso!",
     title: "Set 2 bicchieri in vetro con stelo magnetico",
-    desc: "Due bicchieri con stelo magnetico rimovibile, colore rosso, da DAMÈ.",
     price: "55,00 €",
     links: [
       { label: "Vedi su DAMÈ", url: "https://dameshop.it/products/set-2-bicchieri-con-stelo-magnetico?variant=59292467659087" }
@@ -147,24 +136,19 @@ function render() {
       <div class="main">
         <div class="num"></div>
         <h2></h2>
-        <p class="desc"></p>
         <div class="take">
           <button type="button">Lo prendo io</button>
         </div>
-        <div class="taken"><span class="box">✓</span><span class="who"></span></div>
       </div>
       <aside class="buy">
-        <div class="label">Prezzo e acquisto</div>
         <div class="price"></div>
         ${g.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("")}
         ${g.note ? `<div class="note"></div>` : ""}
       </aside>`;
     el.querySelector(".num").textContent = g.tag;
     el.querySelector("h2").textContent = g.title;
-    el.querySelector(".desc").textContent = g.desc;
     el.querySelector(".price").textContent = g.price;
     if (g.note) el.querySelector(".note").textContent = g.note;
-    if (takenBy) el.querySelector(".who").textContent = "Già preso";
     const button = el.querySelector("button");
     if (takenBy) { button.disabled = true; }
     button.addEventListener("click", () => take(g, button));
