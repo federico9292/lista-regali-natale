@@ -57,7 +57,7 @@
   <header>
     <div class="kicker">Natale 2026</div>
     <h1>Lista regali di Federico</h1>
-    <p class="sub">Se ne prendi una, scrivi il tuo nome e spuntala qui: gli altri la vedranno già presa e nessuno farà lo stesso regalo.</p>
+    <p class="sub">Se ne prendi uno, spuntalo qui: gli altri lo vedranno già preso e nessuno farà lo stesso regalo.</p>
     <div class="rule"></div>
   </header>
 
@@ -145,7 +145,6 @@ function render() {
         <h2></h2>
         <p class="desc"></p>
         <div class="take">
-          <input type="text" maxlength="40" placeholder="Il tuo nome" aria-label="Il tuo nome">
           <button type="button">Lo prendo io</button>
         </div>
         <div class="taken"><span class="box">✓</span><span class="who"></span></div>
@@ -160,12 +159,10 @@ function render() {
     el.querySelector(".desc").textContent = g.desc;
     el.querySelector(".price").textContent = g.price;
     if (g.note) el.querySelector(".note").textContent = g.note;
-    if (takenBy) el.querySelector(".who").textContent = "Già preso da " + takenBy;
-    const input = el.querySelector("input");
+    if (takenBy) el.querySelector(".who").textContent = "Già preso";
     const button = el.querySelector("button");
-    if (takenBy) { input.disabled = true; button.disabled = true; }
-    button.addEventListener("click", () => take(g, input.value.trim(), button));
-    input.addEventListener("keydown", e => { if (e.key === "Enter") button.click(); });
+    if (takenBy) { button.disabled = true; }
+    button.addEventListener("click", () => take(g, button));
     listEl.appendChild(el);
   });
 }
@@ -179,18 +176,17 @@ async function load() {
   statusEl.textContent = "";
 }
 
-async function take(gift, name, button) {
-  if (!name) { statusEl.textContent = "Scrivi prima il tuo nome, così gli altri sanno chi lo ha preso."; return; }
+async function take(gift, button) {
   if (!confirm("Confermi che prendi tu questo regalo: " + gift.title + "?")) return;
   button.disabled = true;
   statusEl.textContent = "Salvo la prenotazione...";
   try {
     await load();
     if (state[gift.id]) {
-      statusEl.textContent = "Ops, questo regalo è appena stato preso da " + state[gift.id] + ". Scegline un altro.";
+      statusEl.textContent = "Ops, questo regalo è appena stato preso. Scegline un altro.";
       return;
     }
-    state[gift.id] = name;
+    state[gift.id] = true;
     const r = await fetch(API, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
@@ -198,7 +194,7 @@ async function take(gift, name, button) {
     });
     if (!r.ok) throw new Error("save");
     await load();
-    statusEl.textContent = "Fatto, grazie " + name + ". Il regalo risulta preso da te.";
+    statusEl.textContent = "Fatto, grazie. Il regalo risulta preso.";
   } catch (e) {
     statusEl.textContent = "Non sono riuscito a salvare. Riprova tra un attimo.";
     render();
